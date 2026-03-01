@@ -27,10 +27,6 @@ cargo test
 
 ---
 
-## Error Handling
-
----
-
 ## Remarks
 
 - I believe I handled all the different use cases with unit tests covering their usage.
