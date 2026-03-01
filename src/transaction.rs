@@ -1,4 +1,3 @@
-
 #[derive(Debug)]
 pub struct Transaction {
     pub transaction_type: TransactionType,
@@ -8,7 +7,7 @@ pub struct Transaction {
     pub status: TransactionStatus,
 }
 
- #[derive(Debug,PartialEq)]
+#[derive(Debug, PartialEq)]
 pub enum TransactionType {
     Deposit,
     Withdrawal,
@@ -17,7 +16,7 @@ pub enum TransactionType {
     Chargeback,
 }
 
-#[derive(Debug,PartialEq)]
+#[derive(Debug, PartialEq)]
 pub enum TransactionStatus {
     Created,
     Rejected,

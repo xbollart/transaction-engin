@@ -1,7 +1,7 @@
 use std::{env, process};
-mod transaction_parser;
-mod transaction;
 mod account;
+mod transaction;
+mod transaction_parser;
 mod transaction_processor;
 use transaction_processor::TransactionProcessor;
 
@@ -27,4 +27,6 @@ fn main() {
 
     log::info!("processing {} transactions", transactions.len());
     processor.process_transactions(transactions);
+    processor.generate_account_status();
+    log::info!("output written to stdout");
 }

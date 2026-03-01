@@ -247,6 +247,30 @@ impl TransactionProcessor {
         }
     }
 
+    pub fn generate_account_status(self) {
+        let mut wtr = csv::Writer::from_writer(io::stdout());
+        let _ = wtr.write_record(["client", "available", "held", "total", "locked"]);
+        for (client_id, account) in self.account_map {
+            let _ = wtr.write_record(&[
+                client_id.to_string(),
+                format!(
+                    "{}",
+                    (account.available * ROUNDING_FACTOR).round() / ROUNDING_FACTOR
+                ),
+                format!(
+                    "{}",
+                    (account.held * ROUNDING_FACTOR).round() / ROUNDING_FACTOR
+                ),
+                format!(
+                    "{}",
+                    ((account.available + account.held) * ROUNDING_FACTOR).round()
+                        / ROUNDING_FACTOR
+                ),
+                account.locked.to_string(),
+            ]);
+        }
+        wtr.flush().unwrap();
+    }
 }
 
 #[cfg(test)]
@@ -803,5 +827,4 @@ mod tests {
         assert_eq!(transaction2.status, TransactionStatus::Rejected);
         assert_eq!(account.locked, true);
     }
-
 }
